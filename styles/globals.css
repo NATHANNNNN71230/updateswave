@@ -1,0 +1,70 @@
+/*
+ * Global styles for the Wave Agency site. This file imports custom fonts,
+ * defines base typography and applies background effects. You should import
+ * this file from your root layout or custom App component in a Next.js
+ * application (e.g. via `import '../styles/globals.css'`).
+ */
+
+@import './blurText.css';
+
+/*
+ * Load the ITC Garamond Stp Book Italic font from the `public/fonts` folder.
+ * The user will need to place the appropriate `.otf` or `.ttf` file in
+ * `public/fonts/ITCGaramondStd-BookItalic.otf` for this rule to work.  This
+ * font is used for headings and emphasised text throughout the site.
+ */
+@font-face {
+  font-family: 'ITC Garamond Book Italic';
+  src: url('/fonts/ITCGaramondStd-BookItalic.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Typography defaults */
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,
+    Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+  background-color: #060010;
+}
+
+/* Use the custom Garamond font for headings. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'ITC Garamond Book Italic', serif;
+  font-weight: normal;
+  font-style: italic;
+}
+
+/*
+ * Apply the gradient blinds background. We approximate the React Bits effect
+ * with CSS by layering a repeating linear gradient (for the blinds) over
+ * radial gradients (for the colourful glow) and a subtle noise overlay. The
+ * colours can be customised to match the Wave Agency palette.
+ */
+body {
+  margin: 0;
+  padding: 0;
+  /* Fallback background colour */
+  background-color: #060010;
+  /* Blinds pattern: stripes every 8px with a slight transparency */
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    /* Soft radial glow top-left */
+    radial-gradient(at 20% 30%, #9f79ee 0%, transparent 60%),
+    /* Soft radial glow bottom-right */
+    radial-gradient(at 80% 70%, #2e1a47 0%, transparent 70%);
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: #f6f0fc;
+}

@@ -1,0 +1,28 @@
+/*
+ * Styles for the BlurText component. These styles rely on the `--i` custom
+ * property defined on each word to calculate staggered delays. Feel free to
+ * tweak the filter radius, opacity or transition timings to suit your design.
+ */
+
+.blur-text {
+  display: inline-block;
+}
+
+.blur-text-word {
+  display: inline-block;
+  /* Initially blur the text and shift it down slightly for the reveal. */
+  filter: blur(4px);
+  opacity: 0;
+  transform: translateY(0.5em);
+  /* Use the index (`--i`) to stagger each word’s animation by 0.1 s. */
+  transition:
+    opacity 0.6s ease calc(var(--i) * 0.1s),
+    filter 0.6s ease calc(var(--i) * 0.1s),
+    transform 0.6s ease calc(var(--i) * 0.1s);
+}
+
+.blur-text-visible .blur-text-word {
+  filter: blur(0);
+  opacity: 1;
+  transform: translateY(0);
+}
